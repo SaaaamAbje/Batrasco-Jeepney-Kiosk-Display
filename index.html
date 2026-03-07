@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batrasco Jeepney Arrivals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚐 BATRASCO Jeepney Terminal</h1>
+        <div class="subtitle">Real-Time Arrivals & Departures Management System</div>
+        <div class="clock" id="clock"></div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card"><div class="stat-number" id="totalJeeps">0</div><div class="stat-label">Total Jeeps</div></div>
+        <div class="stat-card"><div class="stat-number" id="arrivingCount">0</div><div class="stat-label">Arriving</div></div>
+        <div class="stat-card"><div class="stat-number" id="boardingCount">0</div><div class="stat-label">Boarding</div></div>
+        <div class="stat-card"><div class="stat-number" id="departedCount">0</div><div class="stat-label">Departed Today</div></div>
+        <div class="stat-card"><div class="stat-number" id="totalPassengers">0</div><div class="stat-label">Total Passengers</div></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-grid">
+            <div class="control-group"><label>Jeep Number</label><input type="text" id="jeepNumber" placeholder="BTR-001"></div>
+            <div class="control-group"><label>Route</label><input type="text" id="route" placeholder="Divisoria - Baclaran"></div>
+            <div class="control-group"><label>Driver Name</label><input type="text" id="driverName" placeholder="Juan Dela Cruz"></div>
+            <div class="control-group">
+                <label>Status</label>
+                <select id="status">
+                    <option value="arriving">Arriving</option>
+                    <option value="boarding">Boarding</option>
+                    <option value="departed">Departed</option>
+                    <option value="delayed">Delayed</option>
+                    <option value="maintenance">Maintenance</option>
+                </select>
+            </div>
+            <div class="control-group"><label>Passengers</label><input type="number" id="passengers" placeholder="0" min="0" max="20" value="0"></div>
+            <div class="control-group"><label>ETA (minutes)</label><input type="number" id="eta" placeholder="5" min="0" value="5"></div>
+        </div>
+
+        <div class="control-grid">
+            <div class="control-group"><label><input type="checkbox" id="isPriority"> Priority Route</label></div>
+            <div class="control-group"><label><input type="checkbox" id="isAirconditioned"> Air-conditioned</label></div>
+            <div class="control-group"><label><input type="checkbox" id="isExpress"> Express Service</label></div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="addJeep()">➕ Add Jeep</button>
+            <button class="secondary" onclick="autoUpdateStatuses()">🔄 Auto Update</button>
+            <button class="secondary" onclick="exportData()">📊 Export Data</button>
+            <button class="danger" onclick="clearAll()">🗑️ Clear All</button>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterJeeps('all')">All</button>
+        <button class="filter-btn" onclick="filterJeeps('arriving')">Arriving</button>
+        <button class="filter-btn" onclick="filterJeeps('boarding')">Boarding</button>
+        <button class="filter-btn" onclick="filterJeeps('departed')">Departed</button>
+        <button class="filter-btn" onclick="filterJeeps('delayed')">Delayed</button>
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search jeep number or route..." oninput="searchJeeps()">
+    </div>
+
+    <div class="jeep-grid" id="jeepGrid"></div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<div class="modal" id="updateModal">
+    <div class="modal-content">
+        <div class="modal-header">Update Jeep Status</div>
+        <div class="control-group">
+            <label>New Status</label>
+            <select id="updateStatus">
+                <option value="arriving">Arriving</option>
+                <option value="boarding">Boarding</option>
+                <option value="departed">Departed</option>
+                <option value="delayed">Delayed</option>
+                <option value="maintenance">Maintenance</option>
+            </select>
+        </div>
+        <div class="control-group" style="margin-top: 15px;">
+            <label>Passengers</label>
+            <input type="number" id="updatePassengers" min="0" max="20">
+        </div>
+        <div class="button-group" style="margin-top: 20px;">
+            <button onclick="confirmUpdate()">Update</button>
+            <button class="secondary" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
