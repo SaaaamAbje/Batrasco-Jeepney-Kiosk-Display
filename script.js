@@ -9,6 +9,39 @@ setInterval(() => {
   clock.textContent = now.toLocaleTimeString();
 }, 1000);
 
+function getSeatStatus(passengers){
+  const capacity = 18;
+  const seatsLeft = capacity - passengers;
+
+  if(seatsLeft <= 3){
+    return {text:"ALMOST FULL", class:"seat-red"};
+  }
+  else if(seatsLeft <= 8){
+    return {text:"FILLING UP", class:"seat-yellow"};
+  }
+  else{
+    return {text:"AVAILABLE", class:"seat-green"};
+  }
+}
+
+function getSeatStatus(passengers){
+  const capacity = 18;
+  const seatsLeft = capacity - passengers;
+
+  if(seatsLeft <= 0){
+    return {text:"FULL", class:"seat-red"};
+  }
+  else if(seatsLeft <= 3){
+    return {text:"ALMOST FULL", class:"seat-red"};
+  }
+  else if(seatsLeft <= 8){
+    return {text:"FILLING UP", class:"seat-yellow"};
+  }
+  else{
+    return {text:"AVAILABLE", class:"seat-green"};
+  }
+}
+
 function renderJeeps() {
   const grid = document.getElementById('jeepGrid');
   grid.innerHTML = '';
@@ -20,25 +53,39 @@ function renderJeeps() {
   );
 
   filtered.forEach((jeep, index) => {
+
+    const seatInfo = getSeatStatus(jeep.passengers);
+
     const card = document.createElement('div');
     card.className = `jeep-card status-${jeep.status}`;
+
     card.innerHTML = `
       <div class="jeep-number">${jeep.number}</div>
+
       <div class="jeep-info">
         <strong>Route:</strong> ${jeep.route}<br>
         <strong>Driver:</strong> ${jeep.driver}<br>
-        <strong>Passengers:</strong> ${jeep.passengers}<br>
+        <strong>Passengers:</strong> ${jeep.passengers} / 18<br>
+        <strong>Seats Left:</strong> ${18 - jeep.passengers}<br>
         <strong>ETA:</strong> ${jeep.eta} min<br>
-        ${jeep.isPriority ? '🚨 Priority ' : ''}${jeep.isAirconditioned ? '❄️ Aircon ' : ''}${jeep.isExpress ? '⚡ Express' : ''}
+        ${jeep.isPriority ? '🚨 Priority ' : ''}
+        ${jeep.isAirconditioned ? '❄️ Aircon ' : ''}
+        ${jeep.isExpress ? '⚡ Express' : ''}
       </div>
+
+      <div class="seat-indicator ${seatInfo.class}">
+        ${seatInfo.text}
+      </div>
+
       <div class="jeep-status">${jeep.status.toUpperCase()}</div>
-      <button onclick="openModal(${index})" class="update-btn">Update</button>
+
+      <button onclick="openModal(${index})" class="update-btn">
+        Update
+      </button>
     `;
+
     grid.appendChild(card);
   });
-
-  updateStats();
-}
 
 function addJeep() {
   const number = document.getElementById('jeepNumber').value.trim();

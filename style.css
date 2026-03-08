@@ -324,3 +324,26 @@ button.danger:hover {
     width: 100%;
   }
 }
+
+.seat-indicator{
+  margin-top:8px;
+  padding:6px;
+  font-weight:bold;
+  border-radius:6px;
+  text-align:center;
+}
+
+.seat-green{
+  background:#27ae60;
+  color:white;
+}
+
+.seat-yellow{
+  background:#f1c40f;
+  color:black;
+}
+
+.seat-red{
+  background:#e74c3c;
+  color:white;
+}

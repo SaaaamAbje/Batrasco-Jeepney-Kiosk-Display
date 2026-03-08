@@ -19,7 +19,8 @@ function updateJeepMarkers(jeeps) {
             // Move existing marker
             jeepMarkers[jeep.id].setLatLng([lat, lng]);
         } else {
-            // Create new marker
+
+
             const marker = L.marker([lat, lng], {
                 title: jeep.number
             }).addTo(map)
@@ -31,5 +32,5 @@ function updateJeepMarkers(jeeps) {
 
 
 setInterval(() => {
-    updateJeepMarkers(jeeps); // 'jeeps' comes from your main JS
+    updateJeepMarkers(jeeps);
 }, 5000);
